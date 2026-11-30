@@ -10,6 +10,9 @@
   --paper:#F3F1EC;
   --ink:#121212;
   --red:#E2231A;
+  --charcoal:#1D1C1A;
+  --chalk:#EFECE6;
+  --pin-accent:#C93B2B;
 
   --bg:var(--paper);
   --fg:var(--ink);
@@ -26,13 +29,15 @@
   --heading-4:1.375em; --heading-5:1.25em; --heading-6:1.125em;
   --font:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }
-html[data-theme="red"]{
-  --bg:var(--red); --fg:#fff;
-  --hair:rgba(255,255,255,.42);
-  --rule:rgba(255,255,255,.3);
-  --mute:rgba(255,255,255,.7);
-  --ink2:rgba(255,255,255,.84);
+html[data-theme="ink"]{
+  color-scheme:dark;
+  --bg:var(--charcoal); --fg:var(--chalk);
+  --hair:rgba(239,236,230,.22);
+  --rule:rgba(239,236,230,.12);
+  --mute:rgba(239,236,230,.54);
+  --ink2:rgba(239,236,230,.78);
 }
+html[data-theme="ink"] ::selection{background:rgba(201,59,43,.42);color:#FAF8F4}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -75,7 +80,7 @@ button.tag[disabled]{opacity:.4;cursor:default}
 button.tag[disabled]:hover{background:none;color:inherit;border-color:var(--hair)}
 
 .chip-filter{border-color:var(--hair);color:var(--ink2);gap:.7em}
-html[data-theme="red"] .chip-filter{color:var(--fg)}
+html[data-theme="ink"] .chip-filter{color:var(--fg)}
 .chip-filter .x{font-size:13px;line-height:1;opacity:.8}
 
 .hbtn{
@@ -241,6 +246,12 @@ mark{background:none;color:var(--ink);font-weight:700}
 }
 .marker .m+.m{margin-top:.4em}
 .marker .no{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+html[data-theme="ink"] .marker .no{
+  display:inline-flex;align-items:center;
+  padding:2px 7px;margin-bottom:.25em;
+  background:var(--pin-accent);color:#FAF8F4;
+  font-weight:600;
+}
 .marker .dt{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .marker button.m{cursor:pointer;transition:color .15s ease}
 .marker button.m:hover{color:var(--fg)}
@@ -263,6 +274,11 @@ mark{background:none;color:var(--ink);font-weight:700}
 #qt strong,#qt b{font-weight:700}
 #qt em,#qt i{font-style:italic}
 #qt code{font-family:ui-monospace,monospace;font-size:.9em;background:var(--rule);padding:.08em .25em}
+html[data-theme="ink"] #qt code{
+  background:rgba(239,236,230,.1);
+  box-shadow:inset 0 0 0 1px rgba(239,236,230,.14);
+  padding:.08em .3em;
+}
 #qt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--rule);padding:.8em 1em}
 #qt pre code{background:none;padding:0}
 #qt blockquote{margin:.8em 0;padding-left:1em;border-left:2px solid var(--hair);color:var(--ink2)}
@@ -294,6 +310,9 @@ mark{background:none;color:var(--ink);font-weight:700}
 }
 .pin-toggle:hover{color:var(--fg);border-color:var(--fg)}
 .pin-toggle[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
+html[data-theme="ink"] .pin-toggle[aria-pressed="true"]{
+  color:var(--fg);border-color:rgba(239,236,230,.46);
+}
 .btn-copy{
   flex:none;display:inline-flex;align-items:center;justify-content:center;
   height:var(--btnh);padding:0 18px;border:1px solid var(--fg);
@@ -317,7 +336,7 @@ mark{background:none;color:var(--ink);font-weight:700}
   position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;
   background:var(--paper);color:var(--ink);
   --bg:var(--paper);--fg:var(--ink);
-  --hair:rgba(18,18,18,.22);--mute:rgba(18,18,18,.5);
+  --hair:rgba(18,18,18,.22);--rule:rgba(18,18,18,.13);--mute:rgba(18,18,18,.5);--ink2:rgba(18,18,18,.7);
 }
 #compose .chead{height:var(--bar);flex:none;display:flex;align-items:center;gap:14px;padding:0 var(--gut);border-bottom:1px solid var(--ink)}
 #compose .cbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1040px;margin-inline:auto;padding:clamp(14px,2.4vh,28px) var(--gut) clamp(12px,2vh,22px)}
@@ -398,7 +417,7 @@ mark{background:none;color:var(--ink);font-weight:700}
 
 /* ================= help ================= */
 #help{position:fixed;inset:0;z-index:12;background:rgba(18,18,18,.48);display:flex;align-items:center;justify-content:center;padding:var(--gut)}
-.hcard{background:var(--paper);color:var(--ink);border:1px solid rgba(18,18,18,.85);padding:clamp(18px,3vh,28px) clamp(18px,3vw,32px);width:100%;max-width:660px;max-height:90vh;overflow:auto;overscroll-behavior:contain;--fg:var(--ink);--bg:var(--paper);--hair:rgba(18,18,18,.22)}
+.hcard{background:var(--paper);color:var(--ink);border:1px solid rgba(18,18,18,.85);padding:clamp(18px,3vh,28px) clamp(18px,3vw,32px);width:100%;max-width:660px;max-height:90vh;overflow:auto;overscroll-behavior:contain;--fg:var(--ink);--bg:var(--paper);--hair:rgba(18,18,18,.22);--rule:rgba(18,18,18,.13);--ink2:rgba(18,18,18,.7)}
 .hhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .httl{font-size:18px;font-weight:500;margin:0}
 .hintro,.hfixed{font-size:11px;line-height:1.7;color:rgba(18,18,18,.6)}
@@ -440,6 +459,7 @@ mark{background:none;color:var(--ink);font-weight:700}
   transition:transform .24s ease;
 }
 #ubar.show{transform:translate(-50%,0)}
+html[data-theme="ink"] #ubar{border:1px solid var(--hair);border-bottom:0}
 #ubar b{font-weight:500;font-variant-numeric:tabular-nums}
 #ubar button{
   font-size:11px;line-height:1;color:rgba(243,241,236,.7);
@@ -1162,7 +1182,7 @@ function renderPoster(animate){
   var q=L[i];
   $('btnWall').disabled=wallBusy || !q.plain.trim();
   $('btnCopy').disabled=!q.plain.trim();
-  root.setAttribute('data-theme', q.pinned?'red':'paper');
+  root.setAttribute('data-theme', q.pinned?'ink':'paper');
 
   pnoEl.hidden=false; pnoEl.textContent=no3(q.no);
   ucEl.hidden=!q.use_case; ucEl.textContent=q.use_case||'';
@@ -1404,7 +1424,7 @@ function wallpaperBlocks(){
 function renderWallpaper(q){
   var dpr=window.devicePixelRatio||1;
   var W=Math.round((screen.width||1920)*dpr), H=Math.round((screen.height||1080)*dpr);
-  /* 红底/纸底画在 body 上（html[data-theme=red] 切 --bg），海报元素本身是透明的 */
+  /* 墨底/纸底画在 body 上（html[data-theme=ink] 切 --bg），海报元素本身是透明的 */
   var bg=getComputedStyle(document.body).backgroundColor, fg=getComputedStyle(qt).color, fam=getComputedStyle(qt).fontFamily;
   if(!bg||bg==='rgba(0, 0, 0, 0)'||bg==='transparent') bg=getComputedStyle(document.documentElement).backgroundColor;
   var blocks=wallpaperBlocks();
